@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تمارين خالد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, calm for a child and his mother
+   IDEA: a child's sketchbook page with crayon marks
+   PICTURE: big practice card, side-view mouth drawing on card 1
+   COLOUR/TYPE: paper, crayon teal, sun yellow, coral; Baloo Bhaijaan 2
+   LAYOUT: tabs, one big practice card, then a 7-day star chart */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#17191f);--card:light-dark(#ffffff,#22252d);--ink:light-dark(#22201c,#f4efe6);--soft:light-dark(#6b645a,#b9b2a6);--teal:light-dark(#0f766e,#5fd0c2);--sun:#f6b400;--coral:light-dark(#d9483b,#ff8a7a);--line:light-dark(#eadfcb,#343843)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Baloo Bhaijaan 2",Tahoma,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:20px max(5vw,16px) 8px;max-width:820px;margin:auto}
+h1{font-size:clamp(32px,7vw,46px);line-height:1.05;margin:0 0 4px;color:var(--teal)}
+.sub{color:var(--soft);margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px;padding:14px max(5vw,16px) 0;max-width:820px;margin:auto}
+nav a{flex:1 1 140px;text-decoration:none;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px 12px;min-height:44px;text-align:center;font-weight:700}
+nav a[aria-current=true]{border-color:var(--teal);background:var(--teal);color:var(--bg)}
+</style>
+<header>
+<h1>تمارين خالد</h1>
+<p class="sub">بطاقات التدريب المنزلي على النطق. نموذج توضيحي ضمن خطة تعليمية فردية لحالة افتراضية.</p>
+</header>
+<nav id="tabs" aria-label="البطاقات"></nav>
+
+<style>
+main{max-width:820px;margin:auto;padding:16px max(5vw,16px) 40px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}
+.chip{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:2px 14px;font-size:15px}
+h2{font-size:clamp(26px,5vw,34px);line-height:1.1;margin:6px 0 10px}
+.steps{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:12px 18px;margin:0 0 16px}
+.steps h3{margin:0 0 4px;font-size:18px;color:var(--coral)}
+.steps ol{margin:0;padding-inline-start:22px}
+.mouth{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 16px}
+.mouth figure{margin:0;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:10px;text-align:center}
+.mouth svg{width:100%;height:auto;max-height:170px}
+.mouth figcaption{font-weight:700}
+.ok{color:var(--teal)}.no{color:var(--coral)}
+</style>
+<main>
+<div class="meta" id="meta"></div>
+<h2 id="title"></h2>
+<div id="mouthBox"></div>
+<section class="steps"><h3>للأم: ثلاث خطوات</h3><ol id="steps"></ol></section>
+
+<style>
+.play{background:var(--card);border:3px solid var(--teal);border-radius:28px;padding:22px 16px;text-align:center;position:relative}
+.pic{font-size:clamp(72px,18vw,110px);line-height:1.1;min-height:1.1em}
+.word{font-size:clamp(40px,11vw,64px);font-weight:800;line-height:1.15;margin:4px 0 2px;letter-spacing:.5px}
+.word b{color:var(--coral)}
+.hint{color:var(--soft);font-size:15px;margin:0 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{min-height:52px;padding:6px 22px;border-radius:16px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-weight:700}
+.btn.main{background:var(--teal);border-color:var(--teal);color:var(--bg)}
+.btn.good{background:var(--sun);border-color:var(--sun);color:#22201c}
+.count{font-size:64px;font-weight:800;color:var(--coral);height:80px;line-height:80px}
+.prog{display:flex;gap:6px;justify-content:center;margin:12px 0 0;font-size:28px}
+.party{animation:pop .5s ease}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+.nav2{display:flex;justify-content:space-between;margin-top:12px}
+</style>
+<section class="play" aria-live="polite">
+<div class="pic" id="pic"></div>
+<div class="word" id="word"></div>
+<p class="hint" id="hint"></p>
+<div class="count" id="count"></div>
+<div class="row" id="actions"></div>
+<div class="prog" id="prog" aria-label="المحاولات الصحيحة"></div>
+<div class="nav2"><button class="btn" id="prev">السابق</button><button class="btn" id="next">التالي</button></div>
+</section>
+
+<style>
+.week{margin-top:22px}
+.week h3{margin:0 0 8px;font-size:20px}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{min-height:64px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:13px;padding:2px}
+.day span{font-size:26px;line-height:1}
+.day[aria-pressed=true]{border-color:var(--sun);background:color-mix(in srgb,var(--sun) 25%,var(--card))}
+.foot{color:var(--soft);font-size:14px;margin-top:22px}
+</style>
+<section class="week">
+<h3>جدول نجوم الأسبوع: لوّني نجمة كل يوم يتدرب فيه خالد</h3>
+<div class="days" id="days"></div>
+</section>
+<p class="foot">التمرين اليومي 10 دقائق تقريباً. إذا تعب خالد أو ملّ، توقفوا وكملوا بكرة. الأخصائية تحدد متى ينتقل لبطاقة جديدة.</p>
+</main>
+
+<script>
+{
+const CARDS=[
+ {id:'card-1',tab:'١. صوت الحية',weeks:'الأسابيع 1–3',goal:'صوت /س/ وحده',title:'صوت الحية: سسسس',mouth:true,
+  steps:['قولي «سسسس» قدام خالد ببطء، وخلّيه يشوف إن لسانك ورا سنونك.','اضغطي «دورك!» وانتظري ثلاث ثواني يقلّدك فيها قدام المراية.','إذا طلع لسانه برّا، ذكّريه بهدوء: «خلّ لسانك داخل»، وإذا نجح اضغطي «صح».'],
+  items:[{p:'🐍',w:'سسسس',h:'صوت طويل، واللسان ورا السنون'}]},
+ {id:'card-2',tab:'٢. المقاطع',weeks:'الأسابيع 4–6',goal:'/س/ في مقاطع',title:'نلعب بالمقاطع',
+  steps:['قولي المقطع ببطء مع إطالة السين: «سسا».','اضغطي «دورك!» وخلّيه يعيده.','بعد ما يتقن الثلاثة، قولوها بسرعة مع بعض: سا، سو، سي.'],
+  items:[{p:'🍉',w:'<b>س</b>ا',h:'مثل بداية «ساعة»'},{p:'🌙',w:'<b>س</b>و',h:'الفم مدوّر'},{p:'😁',w:'<b>س</b>ي',h:'ابتسامة كبيرة'}]},
+ {id:'card-3',tab:'٣. الكلمات',weeks:'الأسابيع 7–10',goal:'/س/ في كلمات من لهجتنا',title:'كلمات خالد',
+  steps:['أشّري على الصورة وقولي الكلمة مع إطالة السين: «سسسطل».','اضغطي «دورك!» وخلّيه يسمّي الصورة.','شجّعيه يجيب الشي الحقيقي من البيت إذا موجود.'],
+  items:[{p:'🪣',w:'<b>س</b>طل',h:'السطل اللي نغسل فيه الفرشاة',s:'سطل'},{p:'🐢',w:'الحم<b>س</b>ة',h:'السلحفاة الصغيرة',s:'الحمسة'},{p:'🧼',w:'م<b>س</b>ح',h:'يمسح إيده',s:'مسح'},{p:'🐟',w:'<b>س</b>مك',h:'',s:'سمك'},{p:'🚲',w:'<b>س</b>يكل',h:'الدراجة',s:'سيكل'}]},
+ {id:'card-4',tab:'٤. الجمل والراء',weeks:'الأسابيع 11–16',goal:'جمل قصيرة، وصوت /ر/',title:'أبا أرسم!',
+  steps:['قولي الجملة ببطء، وخلّيه يقولها قبل ما تعطينه الشي اللي يطلبه.','للراء: «لساننا يرقص فوق ورا السنون: ررر».','اقبلي المحاولة القريبة، والأهم إنه يتكلم بثقة.'],
+  items:[{p:'🪣',w:'أبا ال<b>س</b>طل',h:'جملة طلب',s:'أبا السطل'},{p:'🧼',w:'أبا أم<b>س</b>ح إيدي',h:'جملة طلب',s:'أبا أمسح إيدي'},{p:'🖌️',w:'ب<b>ر</b>وش',h:'فرشاة الرسم',s:'بروش'},{p:'🐸',w:'ق<b>ر</b>ة',h:'الضفدع',s:'قرة'},{p:'🚗',w:'موت<b>ر</b>',h:'السيارة',s:'موتر'}]}
+];
+const $=id=>document.getElementById(id);
+const DAYS=['السبت','الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة'];
+let cur=0,idx=0,score=0,timer=null;
+const store={get(k){try{return JSON.parse(localStorage.getItem(k)||'null')}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const mouthSVG=(ok)=>`<svg viewBox="0 0 200 140" role="img" aria-label="${ok?'اللسان ورا السنون':'اللسان طالع بين السنون'}">
+<path d="M30 20 Q120 0 170 40 L172 58 L120 56 Q70 54 30 60Z" fill="#f2c7a5" stroke="#b9805c" stroke-width="2"/>
+<path d="M30 120 Q120 140 170 100 L172 84 L120 86 Q70 88 30 80Z" fill="#f2c7a5" stroke="#b9805c" stroke-width="2"/>
+<rect x="150" y="50" width="14" height="18" rx="3" fill="#fff" stroke="#999"/>
+<rect x="150" y="74" width="14" height="16" rx="3" fill="#fff" stroke="#999"/>
+${ok?'<path d="M40 82 Q95 58 140 68 Q150 72 140 78 Q95 88 40 92Z" fill="#e86a6a" stroke="#b44" stroke-width="2"/>'
+ :'<path d="M40 82 Q110 64 178 70 Q186 72 178 76 Q110 86 40 92Z" fill="#e86a6a" stroke="#b44" stroke-width="2"/>'}
+<path d="M182 70 q8 -2 14 -8 M182 72 q10 0 14 0 M182 74 q8 2 14 8" stroke="${ok?'#0f766e':'#bbb'}" stroke-width="3" fill="none" stroke-linecap="round"/>
+</svg>`;
+function speak(t){try{if(!t||!('speechSynthesis' in window))return;const u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.7;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+function renderTabs(){$('tabs').innerHTML=CARDS.map((c,i)=>`<a href="#${c.id}" ${i===cur?'aria-current="true"':''}>${c.tab}</a>`).join('')}
+function renderCard(){
+ const c=CARDS[cur];renderTabs();
+ $('meta').innerHTML=`<span class="chip">${c.weeks}</span><span class="chip">الهدف: ${c.goal}</span>`;
+ $('title').textContent=c.title;
+ $('mouthBox').innerHTML=c.mouth?`<div class="mouth"><figure>${mouthSVG(true)}<figcaption class="ok">✓ سسس: اللسان ورا السنون</figcaption></figure><figure>${mouthSVG(false)}<figcaption class="no">✗ ثثث: اللسان طالع برّا</figcaption></figure></div>`:'';
+ $('steps').innerHTML=c.steps.map(s=>`<li>${s}</li>`).join('');
+ idx=0;score=0;renderItem();renderDays();
+}
+function renderItem(){
+ const c=CARDS[cur],it=c.items[idx];clearInterval(timer);
+ $('pic').textContent=it.p;$('word').innerHTML=it.w;$('hint').textContent=it.h||' ';$('count').textContent='';
+ $('actions').innerHTML=(it.s?'<button class="btn" id="hear">اسمعي الكلمة</button>':'')+'<button class="btn main" id="go">دورك!</button>';
+ if(it.s)$('hear').onclick=()=>speak(it.s);
+ $('go').onclick=turn;
+ $('prog').innerHTML=Array.from({length:5},(_,i)=>i<score?'⭐':'☆').join('');
+ $('prev').disabled=idx===0;$('next').disabled=idx===c.items.length-1;
+}
+function turn(){
+ let n=3;$('count').textContent=n;$('actions').innerHTML='';
+ timer=setInterval(()=>{n--;if(n>0){$('count').textContent=n}else{clearInterval(timer);$('count').textContent='';
+  $('actions').innerHTML='<button class="btn good" id="yes">صح! ⭐</button><button class="btn" id="again">نحاول مرة ثانية</button>';
+  $('yes').onclick=()=>{score=Math.min(5,score+1);if(score===5){$('count').innerHTML='<span class="party">🎉 بطل!</span>';score=0;$('prog').textContent='⭐⭐⭐⭐⭐';setTimeout(renderItem,1600)}else renderItem()};
+  $('again').onclick=renderItem;}},1000);
+}
+function renderDays(){
+ const key='khalid-'+CARDS[cur].id,v=store.get(key)||[];
+ $('days').innerHTML=DAYS.map((d,i)=>`<button class="day" aria-pressed="${!!v[i]}" data-i="${i}"><span>${v[i]?'⭐':'☆'}</span>${d}</button>`).join('');
+ $('days').querySelectorAll('.day').forEach(b=>b.onclick=()=>{const a=store.get(key)||[];a[b.dataset.i]=!a[b.dataset.i];store.set(key,a);renderDays()});
+}
+$('prev').onclick=()=>{if(idx>0){idx--;renderItem()}};
+$('next').onclick=()=>{if(idx<CARDS[cur].items.length-1){idx++;renderItem()}};
+function route(){const h=location.hash.slice(1);const i=CARDS.findIndex(c=>c.id===h);cur=i<0?0:i;renderCard()}
+window.addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
